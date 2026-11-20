@@ -1,0 +1,984 @@
+/* ===================================================
+   CSS GLOBAL — MÁQUINA DE ORÇAMENTOS TRAÇOS & FORMAS
+   ESTILO ARCHITECTURAL DARK GLASS & COPPER TERRACOTTA
+   =================================================== */
+
+/* --- RESET & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(ellipse at 50% 0%, rgba(200, 138, 104, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(200, 138, 104, 0.04) 0%, transparent 50%);
+    background-repeat: no-repeat;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-pure);
+    letter-spacing: -0.02em;
+}
+
+.copper-gradient {
+    background: var(--copper-metallic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.copper-text {
+    color: var(--copper-primary);
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- HEADER FLUTUANTE DE VIDRO --- */
+header {
+    background: var(--bg-header);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--copper-border);
+    padding: 12px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+}
+
+header .flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-badge-img {
+    height: 48px;
+    width: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--copper-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.logo-link:hover .logo-badge-img {
+    transform: scale(1.05);
+    border-color: var(--copper-primary);
+}
+
+.logo-text-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-main-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-pure);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+}
+
+.logo-main-title .amp {
+    color: var(--copper-primary);
+    font-weight: 700;
+    margin: 0 1px;
+}
+
+.logo-sub-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--copper-light);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-region-badge {
+    display: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.header-region-badge i {
+    color: var(--copper-primary);
+    margin-right: 6px;
+}
+
+@media (min-width: 768px) {
+    .header-region-badge {
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+.btn-zap-header {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+.btn-zap-header:hover {
+    background: #10B981;
+    color: #FFFFFF;
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+}
+
+/* --- HERO SECTION COM IMAGEM DE FUNDO LUXO --- */
+.hero {
+    position: relative;
+    padding-top: 130px;
+    padding-bottom: 70px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-image: var(--bg-hero);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, 
+        rgba(9, 11, 14, 0.82) 0%, 
+        rgba(9, 11, 14, 0.92) 50%, 
+        var(--bg-main) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200, 138, 104, 0.12);
+    border: 1px solid var(--copper-border);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--copper-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    backdrop-filter: blur(8px);
+}
+
+.hero-eyebrow i {
+    color: var(--copper-primary);
+}
+
+/* BANNER BLACK FRIDAY */
+.promo-black-friday-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.25) 0%, rgba(200, 138, 104, 0.25) 100%);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.25);
+    animation: pulseGlow 2.5s infinite;
+}
+
+.promo-black-friday-badge .bf-tag {
+    background: #EF4444;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 900;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.2); }
+    50% { box-shadow: 0 0 35px rgba(239, 68, 68, 0.45); }
+}
+
+.hero h1 {
+    font-size: 2.3rem;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    font-weight: 800;
+}
+
+@media (min-width: 768px) {
+    .hero h1 {
+        font-size: 3.4rem;
+    }
+}
+
+.hero p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin: 0 auto 36px;
+    font-weight: 400;
+}
+
+/* --- CALCULADORA DARK COPPER GLASS --- */
+.calculator-box {
+    background: var(--bg-card);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--copper-border);
+    border-radius: 24px;
+    padding: 32px 28px;
+    max-width: 580px;
+    margin: 0 auto;
+    text-align: left;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.calculator-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--copper-metallic);
+}
+
+.calc-header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.calc-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--copper-primary);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.calc-header h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-pure);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.form-group label i {
+    color: var(--copper-primary);
+    font-size: 0.95rem;
+}
+
+.input-wrapper, .select-wrapper {
+    position: relative;
+}
+
+.input-wrapper input, .select-wrapper select {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1rem;
+    color: var(--text-pure);
+    font-family: inherit;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.input-wrapper input:focus, .select-wrapper select:focus {
+    border-color: var(--copper-border-focus);
+    background: var(--bg-input-focus);
+    box-shadow: 0 0 20px var(--copper-glow);
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-suffix {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--copper-light);
+    font-weight: 700;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.select-wrapper::after {
+    content: '\f107';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--copper-primary);
+    pointer-events: none;
+    font-size: 0.9rem;
+}
+
+.select-wrapper select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 44px;
+    cursor: pointer;
+}
+
+.select-wrapper select option, .select-wrapper select optgroup {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+.select-wrapper select optgroup {
+    color: var(--copper-light);
+    font-weight: 700;
+}
+
+/* BOTÃO DE CÁLCULO COBRE */
+.btn-calc {
+    width: 100%;
+    background: var(--btn-calc-bg);
+    color: var(--btn-calc-color);
+    border: none;
+    border-radius: 14px;
+    padding: 18px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    margin-top: 26px;
+    box-shadow: 0 10px 30px var(--copper-glow);
+}
+
+.btn-calc:hover {
+    background: var(--btn-calc-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 38px var(--copper-glow);
+}
+
+.btn-calc:active {
+    transform: translateY(0);
+}
+
+/* --- BARRA DE MARCAS PARCEIRAS --- */
+.brands-bar {
+    background: rgba(14, 18, 24, 0.75);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--copper-border);
+    padding: 24px 0;
+    position: relative;
+    z-index: 5;
+    backdrop-filter: blur(12px);
+}
+
+.brands-title {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--copper-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.brands-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    color: var(--text-pure);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.brand-dot {
+    color: var(--copper-primary);
+    opacity: 0.6;
+}
+
+/* --- BANNER LANÇAMENTO BRZ GIARDINI DI FIRENZE --- */
+.brz-section {
+    padding: 50px 0 20px;
+}
+
+.brz-card {
+    background: linear-gradient(135deg, rgba(200, 138, 104, 0.14) 0%, rgba(15, 19, 26, 0.9) 100%);
+    border: 1px solid var(--copper-border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 860px) {
+    .brz-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 36px 40px;
+    }
+}
+
+.brz-badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--copper-primary);
+    color: #0A0C0E;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+}
+
+.brz-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.brz-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+}
+
+.btn-brz {
+    background: var(--copper-metallic);
+    color: #0A0C0E;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 800;
+    padding: 16px 26px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px var(--copper-glow);
+}
+
+.btn-brz:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px var(--copper-glow);
+}
+
+/* --- SEÇÃO DE DIFERENCIAIS --- */
+.features {
+    padding: 80px 0 60px;
+    text-align: center;
+}
+
+.features-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--copper-primary);
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.features h2 {
+    font-size: 2.1rem;
+    margin-bottom: 48px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 640px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.feature-item {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: left;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-item:hover {
+    border-color: var(--copper-border);
+    background: var(--bg-card-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.feature-icon-wrapper {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(200, 138, 104, 0.12);
+    border: 1px solid var(--copper-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--copper-primary);
+    margin-bottom: 20px;
+}
+
+.feature-item h3 {
+    font-size: 1.18rem;
+    margin-bottom: 10px;
+}
+
+.feature-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+/* --- SEÇÃO DE CIDADES ATENDIDAS --- */
+.cities-section {
+    padding: 40px 0 70px;
+    text-align: center;
+}
+
+.cities-card {
+    background: rgba(16, 20, 27, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.cities-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+}
+
+.cities-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.cities-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.city-pill {
+    background: rgba(200, 138, 104, 0.1);
+    border: 1px solid var(--copper-border);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--copper-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- MODAL DE PROPOSTA EXECUTIVA --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-window {
+    background: var(--bg-modal);
+    border: 1px solid var(--copper-border);
+    border-radius: 24px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+    padding: 32px 28px;
+}
+
+.modal-overlay.active .modal-window {
+    transform: scale(1);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-pure);
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--copper-primary);
+    text-transform: uppercase;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    margin-top: 6px;
+}
+
+.modal-header p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+/* CAIXA DE VALOR ESTIMADO */
+.price-display-card {
+    background: rgba(200, 138, 104, 0.08);
+    border: 1px solid var(--copper-border);
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.price-main-val {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: var(--text-pure);
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.price-condition-avista {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--copper-light);
+    margin-bottom: 4px;
+}
+
+.price-condition-parcelado {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+/* AVISO BLACK FRIDAY DENTRO DO MODAL */
+.modal-bf-alert {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    color: #FCA5A5;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-bf-alert i {
+    font-size: 1.2rem;
+    color: #EF4444;
+}
+
+/* LISTAGEM DE DETALHES */
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.summary-cell {
+    background: var(--bg-input);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.summary-cell span.label {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.summary-cell span.val {
+    font-size: 0.92rem;
+    color: var(--text-pure);
+    font-weight: 700;
+}
+
+/* ITENS INCLUSOS */
+.included-items-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 22px;
+}
+
+.included-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--copper-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.included-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* LISTA DE BÔNUS */
+.bonus-list {
+    margin-bottom: 26px;
+}
+
+.bonus-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--glass-border-light);
+    font-size: 0.85rem;
+}
+
+.bonus-item-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+}
+
+.bonus-item-title i {
+    color: #10B981;
+}
+
+.bonus-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+}
+
+.badge-included {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-courtesy {
+    background: rgba(200, 138, 104, 0.15);
+    color: var(--copper-light);
+    border: 1px solid var(--copper-border);
+}
+
+.strike {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    margin-right: 6px;
+    font-size: 0.75rem;
+}
+
+/* BOTÃO DE CONFIRMAR NO WHATSAPP */
+.btn-modal-zap {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 18px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-modal-zap:hover {
+    background: linear-gradient(135deg, #14C389 0%, #047857 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(16, 185, 129, 0.5);
+}
+
+/* --- FOOTER --- */
+footer {
+    background: #060709;
+    border-top: 1px solid var(--glass-border);
+    padding: 40px 0 30px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+footer a {
+    color: var(--copper-light);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: var(--text-pure);
+}
+
+.footer-cnpj {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    opacity: 0.7;
+}

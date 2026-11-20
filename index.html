@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamento Online | Traços & Formas Interiores — Pisos Laminados e Vinílicos em Mogi Guaçu e Região</title>
+    <meta name="description" content="Simulação em tempo real para piso vinílico colado e laminado. Mão de obra própria qualificada, venda de material e instalação no mesmo lugar, e até 25 anos de garantia em Mogi Guaçu, Mogi Mirim e região.">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="assets/logo_rounded.png">
+
+    <!-- META PIXEL CONFIG EXTERNO -->
+    <script src="js/pixel.js"></script>
+
+    <!-- FONTES DE LUXO & ÍCONES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS DO TEMA & GLOBAL -->
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/global.css">
+</head>
+
+<body>
+
+    <!-- HEADER FLUTUANTE DE VIDRO -->
+    <header>
+        <div class="container flex">
+            <a href="#" class="logo-link" title="Traços & Formas Interiores">
+                <img src="assets/logo_rounded.png" alt="Traços & Formas" class="logo-badge-img">
+                <div class="logo-text-group">
+                    <span class="logo-main-title">TRAÇO<span class="amp">&</span>FORMAS</span>
+                    <span class="logo-sub-title">INTERIORES</span>
+                </div>
+            </a>
+            
+            <div class="header-actions">
+                <div class="header-region-badge">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Mogi Guaçu, Mogi Mirim e Região</span>
+                </div>
+                <a href="#" target="_blank" class="btn-zap-header" id="headerZapBtn" aria-label="WhatsApp Traços & Formas" title="Falar no WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="hero-eyebrow">
+                <i class="fas fa-hammer"></i> MÃO DE OBRA PRÓPRIA • MATERIAL & INSTALAÇÃO • 8 ANOS DE MERCADO
+            </span>
+
+            <!-- BADGE BLACK FRIDAY ATIVA -->
+            <div>
+                <a href="#" id="blackFridayZapBtn" target="_blank" class="promo-black-friday-badge" title="Aproveitar Oferta Black Friday">
+                    <span class="bf-tag">BLACK FRIDAY</span>
+                    <span>50% DE DESCONTO NA INSTALAÇÃO EM NOVEMBRO E DEZEMBRO</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <h1>SEU PISO NOVO COM <br><span class="copper-gradient">EXCELÊNCIA & VALOR ACESSÍVEL.</span></h1>
+            <p><em>"Sua história, nosso acabamento."</em> Simule seu investimento em tempo real. Pisos vinílicos e laminados com venda e instalação especializada no mesmo lugar.</p>
+
+            <!-- CALCULADORA DARK COPPER GLASS -->
+            <div class="calculator-box">
+                <div class="calc-header">
+                    <span class="calc-tag">SIMULAÇÃO INSTANTÂNEA</span>
+                    <h3>Configuração do Projeto</h3>
+                </div>
+
+                <div class="form-group">
+                    <label for="metragem"><i class="fas fa-ruler-combined"></i> Metragem Estimada (m²)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="metragem" placeholder="Ex: 50" min="1" step="any">
+                        <span class="input-suffix">m²</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pisoAtual"><i class="fas fa-layer-group"></i> Piso Atual no Local</label>
+                    <div class="select-wrapper">
+                        <select id="pisoAtual">
+                            <!-- Populado dinamicamente via js/main.js -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nivelamento"><i class="fas fa-water"></i> Nivelamento da Superfície</label>
+                    <div class="select-wrapper">
+                        <select id="nivelamento">
+                            <option value="Nao sei">Não sei informar (avaliar na visita técnica gratuita)</option>
+                            <option value="Sim">Sim, contrapiso regular e plano</option>
+                            <option value="Não">Não, superfície irregular / necessita regularização</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modelo"><i class="fas fa-award"></i> Linha de Piso Desejada</label>
+                    <div class="select-wrapper">
+                        <select id="modelo">
+                            <!-- Populado dinamicamente via js/main.js -->
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn-calc" onclick="calcular()">
+                    <span>GERAR PROPOSTA DO PROJETO</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BARRA DE MARCAS PARCEIRAS -->
+    <section class="brands-bar">
+        <div class="container">
+            <div class="brands-title">As Melhores Marcas Globais em Seu Projeto</div>
+            <div class="brands-list" id="brandsListRenderer">
+                <!-- Populado dinamicamente via js/main.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER LANÇAMENTO BRZ GIARDINI DI FIRENZE -->
+    <section class="brz-section">
+        <div class="container">
+            <div class="brz-card">
+                <div>
+                    <span class="brz-badge-tag"><i class="fas fa-key"></i> LANÇAMENTO BRZ • NOVEMBRO</span>
+                    <h3>Vai receber as chaves no Portal Giardini Di Firenze?</h3>
+                    <p>Condição especial exclusiva para os novos proprietários do empreendimento no Morro Vermelho em Mogi Mirim. Cronograma prioritário para entregar seu apartamento pronto com piso laminado ou vinílico instalado.</p>
+                </div>
+                <a href="#" target="_blank" class="btn-brz" id="brzZapBtn">
+                    <span>SOLICITAR CONDIÇÃO BRZ</span>
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE DIFERENCIAIS -->
+    <section class="features">
+        <div class="container">
+            <span class="features-tag">PADRÃO DE QUALIDADE & CONFIANÇA</span>
+            <h2>Por que escolher a <span class="copper-gradient">TRAÇO & FORMAS</span>?</h2>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Mão de Obra 100% Própria</h3>
+                    <p>Equipe de instaladores próprios, altamente treinados e comprometidos com a perfeição dos acabamentos e limpeza do local.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Material & Instalação no Mesmo Lugar</h3>
+                    <p>Solução completa chave na mão: você compra o material homologado e contrata a instalação sob uma única garantia e responsabilidade.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Valor Acessível & Sem Surpresas</h3>
+                    <p>Preço justo por m² com todos os insumos necessários inclusos (rodapés, colas, autonivelantes, mantas e perfis de transição).</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Até 25 Anos de Garantia</h3>
+                    <p>Garantia oficial de 7 a 25 anos nos pisos direto de fábrica e 1 ano de garantia técnica na execução da instalação.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>8 Anos de Experiência</h3>
+                    <p>Tradição e solidez consolidada em Mogi Guaçu, Mogi Mirim e cidades vizinhas com centenas de ambientes transformados.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Atendimento Flexível</h3>
+                    <p>Horário comercial das 9h30 às 17h, com atendimento e agendamento de visitas com total flexibilidade conforme sua rotina.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE CIDADES ATENDIDAS -->
+    <section class="cities-section">
+        <div class="container">
+            <div class="cities-card">
+                <span class="features-tag">COBERTURA REGIONAL</span>
+                <h3>Atendimento Presencial & Visitas Técnicas</h3>
+                <p>Nossa equipe atende projetos residenciais e comerciais em todo o polo regional:</p>
+                <div class="cities-pills">
+                    <span class="city-pill"><i class="fas fa-map-pin"></i> Mogi Guaçu</span>
+                    <span class="city-pill"><i class="fas fa-map-pin"></i> Mogi Mirim</span>
+                    <span class="city-pill"><i class="fas fa-map-pin"></i> Jaguariúna-SP</span>
+                    <span class="city-pill"><i class="fas fa-map-pin"></i> Holambra</span>
+                    <span class="city-pill"><i class="fas fa-map-pin"></i> Araras</span>
+                    <span class="city-pill"><i class="fas fa-map-pin"></i> Itapira</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE PROPOSTA EXECUTIVA -->
+    <div class="modal-overlay" id="modalProposta">
+        <div class="modal-window">
+            <button class="modal-close-btn" onclick="fecharModal()" aria-label="Fechar">&times;</button>
+            
+            <div class="modal-header">
+                <span class="modal-tag">PROPOSTA PERSONALIZADA</span>
+                <h2 id="modalPisoNome">Piso Selecionado</h2>
+                <p id="modalPisoDescricao">Descrição do piso</p>
+            </div>
+
+            <!-- VALOR ESTIMADO -->
+            <div class="price-display-card">
+                <div class="price-main-val" id="modalPrecoTotal">R$ 0,00</div>
+                <div class="price-condition-avista" id="modalPrecoAVista">R$ 0,00 à vista (10% OFF)</div>
+                <div class="price-condition-parcelado" id="modalPrecoParcelado">ou até 10x sem juros</div>
+            </div>
+
+            <!-- ALERTA BLACK FRIDAY -->
+            <div class="modal-bf-alert" id="alertBlackFriday">
+                <i class="fas fa-fire-alt"></i>
+                <div>
+                    <strong>Black Friday Ativa:</strong> 50% de desconto no serviço de instalação para materiais adquiridos com a Traço & Formas!
+                </div>
+            </div>
+
+            <!-- RESUMO TÉCNICO -->
+            <div class="summary-grid">
+                <div class="summary-cell">
+                    <span class="label"><i class="fas fa-ruler-combined"></i> Metragem</span>
+                    <span class="val" id="modalMetragem">0 m²</span>
+                </div>
+                <div class="summary-cell">
+                    <span class="label"><i class="fas fa-layer-group"></i> Piso Atual</span>
+                    <span class="val" id="modalPisoAtual">-</span>
+                </div>
+                <div class="summary-cell">
+                    <span class="label"><i class="fas fa-water"></i> Nivelamento</span>
+                    <span class="val" id="modalNivelamento">-</span>
+                </div>
+                <div class="summary-cell">
+                    <span class="label"><i class="fas fa-map-marker-alt"></i> Região</span>
+                    <span class="val">Mogi Guaçu / Mogi Mirim</span>
+                </div>
+            </div>
+
+            <!-- ITENS INCLUSOS -->
+            <div class="included-items-box">
+                <div class="included-title">
+                    <i class="fas fa-box-open"></i> Pacote Completo Incluso
+                </div>
+                <div class="included-desc" id="modalItensInclusos">
+                    Piso, rodapés, acabamentos, insumos de nivelamento/fixação e instalação própria especializada.
+                </div>
+            </div>
+
+            <!-- LISTAGEM DE BÔNUS / INCLUSÕES -->
+            <div class="bonus-list" id="bonusListRenderer">
+                <!-- Populado dinamicamente via js/main.js -->
+            </div>
+
+            <!-- BOTÃO CONFIRMAR NO WHATSAPP -->
+            <a href="#" target="_blank" class="btn-modal-zap" id="btnConfirmarZap">
+                <i class="fab fa-whatsapp"></i>
+                <span>RECEBER PROPOSTA NO WHATSAPP</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p><strong>Traços & Formas Interiores</strong> • Especialistas em Pisos Laminados e Vinílicos</p>
+            <p class="footer-cnpj">CNPJ: 62.685.501/0001-06 • 8 anos de mercado</p>
+            <p style="margin-top: 8px;">
+                <a href="https://www.instagram.com/traco_e_formas" target="_blank" rel="noopener">
+                    <i class="fab fa-instagram"></i> @traco_e_formas
+                </a>
+            </p>
+            <p style="margin-top: 14px; font-size: 0.75rem; opacity: 0.6;">
+                © 2026 Traços & Formas. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
