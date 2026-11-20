@@ -21,9 +21,9 @@ const CONFIG = {
             "Araras",
             "Itapira"
         ],
-        // WhatsApp da loja (Ajuste para o número oficial com DDD 19)
-        whatsapp: "5519999999999",
-        telefoneExibicao: "(19) Atendimento Oficial",
+        // WhatsApp oficial da Traço & Formas (+55 19 98987-9355)
+        whatsapp: "5519989879355",
+        telefoneExibicao: "(19) 98987-9355",
         tempoMercado: "8 anos de mercado",
         cnpj: "62.685.501/0001-06",
         garantiaInstalacao: "1 ano de garantia técnica na instalação",

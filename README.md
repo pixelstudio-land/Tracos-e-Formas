@@ -10,6 +10,7 @@ Máquina de Orçamentos e Landing Page de Alta Conversão desenvolvida sob medid
 - **Slogan**: *"Sua história, nosso acabamento."*
 - **CNPJ**: `62.685.501/0001-06`
 - **Tempo de Mercado**: 8 anos de experiência sólida
+- **WhatsApp Oficial**: +55 19 98987-9355 (`5519989879355`)
 - **Instagram Oficial**: [@traco_e_formas](https://www.instagram.com/traco_e_formas)
 - **Horário de Atendimento**: Das 9h30 às 17h (com flexibilidade de atendimento e agendamento fora do horário comercial)
 - **Cidades Atendidas**: Mogi Guaçu, Mogi Mirim, Jaguariúna-SP, Holambra, Araras e Itapira
@@ -112,6 +113,6 @@ maquina-tracos-e-formas/
 
 ## ⚙️ Próximos Passos Recomendados
 
-1. **Número de WhatsApp**: No arquivo `js/config.js`, no campo `CONFIG.empresa.whatsapp`, confirme o DDD e número oficial de WhatsApp de atendimento ao cliente (padrão `5519...`).
+1. **Número de WhatsApp**: Configurado oficialmente como `5519989879355` (+55 19 98987-9355).
 2. **Meta Pixel ID**: No arquivo `js/pixel.js`, insira o ID da conta de anúncios do Meta Ads para rastreamento dos eventos de `Lead` e `PageView`.
 3. **Google Ads**: Com o saldo já existente de R$ 4 mil citado no briefing, vincular as tags de conversão do Google Ads no botão `btn-calc` ou `btnConfirmarZap`.
